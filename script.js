@@ -418,6 +418,7 @@ var GH_CF_ANALYTICS_TOKEN = '';
     var lastGroup = null;
     var groupNames = lang === 'en' ? ['Morning', 'Afternoon', 'Evening'] : ['Ochtend', 'Middag', 'Avond'];
     day.slots.forEach(function (s) {
+      if (s.past) return;
       var g = s.start < 12 * 60 ? 0 : (s.start < 17 * 60 ? 1 : 2);
       if (g !== lastGroup) { html += '<div class="bk-time-group">' + groupNames[g] + '</div>'; lastGroup = g; }
       var cls = 'bk-time-btn';
@@ -534,13 +535,15 @@ var GH_CF_ANALYTICS_TOKEN = '';
       })
       .catch(function (err) {
         console.error('Booking submit failed:', err);
-        var msg = err && err.message === 'Slot full'
-          ? (html.lang === 'en' ? 'That slot just filled up. Pick another.' : 'Dat slot is net volgeboekt. Kies een ander.')
+        var msg = err && (err.message === 'Slot full' || err.message === 'Time has passed')
+          ? (err.message === 'Time has passed'
+              ? (html.lang === 'en' ? 'That time has already passed. Pick a later time.' : 'Die tijd is al voorbij. Kies een latere tijd.')
+              : (html.lang === 'en' ? 'That slot just filled up. Pick another.' : 'Dat slot is net volgeboekt. Kies een ander.'))
           : (html.lang === 'en' ? 'Could not send. Please try WhatsApp instead.' : 'Kon niet versturen. Probeer anders WhatsApp.');
         setStatus(msg, 'error');
         submitBtn.disabled = false;
         submitBtn.textContent = html.lang === 'en' ? 'Send request' : 'Aanvraag versturen';
-        if (err && err.message === 'Slot full') loadAvailability();
+        if (err && (err.message === 'Slot full' || err.message === 'Time has passed')) loadAvailability();
       });
   });
 })();
