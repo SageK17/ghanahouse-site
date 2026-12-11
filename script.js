@@ -523,6 +523,7 @@ var GH_CF_ANALYTICS_TOKEN = '';
       .then(function () {
         form.reset();
         hiddenDate.value = ''; hiddenSlot.value = ''; hiddenTime.value = '';
+        var sumBox = document.getElementById('bkSummary'); if (sumBox) sumBox.hidden = true;
         selectedDate = null;
         timesWrap.style.display = 'none';
         calGrid.querySelectorAll('.bk-cal-day.selected').forEach(function (b) { b.classList.remove('selected'); });
