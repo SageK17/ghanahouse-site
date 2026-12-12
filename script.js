@@ -231,6 +231,7 @@ var GH_CF_ANALYTICS_TOKEN = '';
   cursor.setHours(0,0,0,0);
   var selectedDate = null;       // 'YYYY-MM-DD'
   var autoSelected = false;      // auto-pick the soonest open day once, so times show immediately
+  var autoAdvanced = false;      // v19: spring één keer naar de volgende maand als deze maand vol/voorbij is
 
   function ymd(d) {
     return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
@@ -269,6 +270,7 @@ var GH_CF_ANALYTICS_TOKEN = '';
         (data.days || []).forEach(function (d) { dayMap[d.date] = d; });
         if (availLoading) availLoading.style.display = 'none';
         renderCalendar();
+        renderQuick();
       })
       .catch(function (err) {
         console.error('Availability load failed:', err);
@@ -324,6 +326,7 @@ var GH_CF_ANALYTICS_TOKEN = '';
     var gridStart = startOfWeekMon(first);
     var todayStr = ymd(new Date());
     var html = '';
+    var cells = [];
 
     for (var i = 0; i < 42; i++) {
       var d = new Date(gridStart); d.setDate(d.getDate() + i);
@@ -362,7 +365,13 @@ var GH_CF_ANALYTICS_TOKEN = '';
       var attrs = 'data-date="' + dateStr + '"';
       if (disabled) attrs += ' aria-disabled="true" disabled';
 
-      html += '<button type="button" class="' + classes.join(' ') + '" ' + attrs + '>' + d.getDate() + '</button>';
+      cells.push({ html: '<button type="button" class="' + classes.join(' ') + '" ' + attrs + '>' + d.getDate() + '</button>', dead: (isPast && !isToday) || !inMonth });
+    }
+    // v19: alleen weken tonen waarin nog een dag van deze maand te kiezen valt
+    for (var w = 0; w < 6; w++) {
+      var week = cells.slice(w * 7, w * 7 + 7);
+      if (week.every(function (c) { return c.dead; })) continue;
+      html += week.map(function (c) { return c.html; }).join('');
     }
     calGrid.innerHTML = html;
 
@@ -380,8 +389,66 @@ var GH_CF_ANALYTICS_TOKEN = '';
     if (!autoSelected && !selectedDate) {
       var firstOpen = calGrid.querySelector('.bk-cal-day.open:not([disabled]), .bk-cal-day.partial:not([disabled])');
       if (firstOpen) { autoSelected = true; selectDate(firstOpen.getAttribute('data-date'), true); }
+      else if (!autoAdvanced) {
+        autoAdvanced = true;
+        var nm = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1);
+        var hasNext = Object.keys(dayMap).some(function (k) {
+          var dd = dayMap[k], kd = new Date(k + 'T00:00:00');
+          return kd.getMonth() === nm.getMonth() && kd.getFullYear() === nm.getFullYear() && dd.isOpen && dd.slots.some(function (x) { return x.capacityRemaining > 0; });
+        });
+        if (hasNext) { cursor = nm; renderCalendar(); }
+      }
     }
   }
+
+  // v19 · "Eerste vrije plekken": de eerstvolgende dagen met plek, één tik kiest dag én tijd
+  var quickBox = document.getElementById('bkQuick');
+  var quickList = document.getElementById('bkQuickList');
+  function renderQuick() {
+    if (!quickBox || !quickList) return;
+    var en = document.documentElement.lang === 'en';
+    var todayS = ymd(new Date());
+    var picks = [];
+    Object.keys(dayMap).sort().forEach(function (k) {
+      if (picks.length >= 3 || k < todayS) return;
+      var dd = dayMap[k];
+      if (!dd.isOpen) return;
+      var free = dd.slots.filter(function (x) { return !x.past && x.capacityRemaining > 0; })[0];
+      if (free) picks.push({ date: k, slot: free.start, time: free.time });
+    });
+    if (!picks.length) { quickBox.hidden = true; return; }
+    var tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+    var tomorrowS = ymd(tomorrow);
+    quickList.innerHTML = picks.map(function (p) {
+      var d = new Date(p.date + 'T00:00:00');
+      var lab = p.date === todayS ? (en ? 'Today' : 'Vandaag') : p.date === tomorrowS ? (en ? 'Tomorrow' : 'Morgen')
+        : d.toLocaleDateString(en ? 'en-GB' : 'nl-NL', { weekday: 'short', day: 'numeric', month: 'short' });
+      return '<button type="button" class="bk-quick-btn" data-date="' + p.date + '" data-slot="' + p.slot + '"><b>' + lab + '</b><span>' + p.time + '</span></button>';
+    }).join('');
+    quickBox.hidden = false;
+    quickList.querySelectorAll('.bk-quick-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var ds = btn.getAttribute('data-date');
+        var d = new Date(ds + 'T00:00:00');
+        if (d.getMonth() !== cursor.getMonth() || d.getFullYear() !== cursor.getFullYear()) { cursor = new Date(d.getFullYear(), d.getMonth(), 1); renderCalendar(); }
+        selectDate(ds, true);
+        var tb = timesGrid.querySelector('.bk-time-btn[data-slot="' + btn.getAttribute('data-slot') + '"]');
+        if (tb) tb.click();
+      });
+    });
+    syncQuick();
+  }
+  function syncQuick() {
+    if (!quickList) return;
+    quickList.querySelectorAll('.bk-quick-btn').forEach(function (b) {
+      var on = b.getAttribute('data-date') === hiddenDate.value && b.getAttribute('data-slot') === hiddenSlot.value;
+      b.classList.toggle('selected', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  form.addEventListener('click', function () { setTimeout(syncQuick, 0); });
+  var langBtnQ = document.getElementById('langToggle');
+  if (langBtnQ) langBtnQ.addEventListener('click', function () { setTimeout(renderQuick, 0); });
 
   function selectDate(dateStr, noScroll) {
     selectedDate = dateStr;
@@ -521,15 +588,21 @@ var GH_CF_ANALYTICS_TOKEN = '';
         return res.json();
       })
       .then(function () {
+        var sentWhen = '';
+        try {
+          sentWhen = new Date(data.date + 'T00:00:00').toLocaleDateString(html.lang === 'en' ? 'en-GB' : 'nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
+        } catch (e2) {}
+        var sentLine = data.service + (sentWhen ? ' · ' + sentWhen : '') + ' · ' + data.time;
         form.reset();
+        var svcSel = document.getElementById('bk-service'); if (svcSel) svcSel.dispatchEvent(new Event('change', { bubbles: true }));
         hiddenDate.value = ''; hiddenSlot.value = ''; hiddenTime.value = '';
         var sumBox = document.getElementById('bkSummary'); if (sumBox) sumBox.hidden = true;
         selectedDate = null;
         timesWrap.style.display = 'none';
         calGrid.querySelectorAll('.bk-cal-day.selected').forEach(function (b) { b.classList.remove('selected'); });
         setStatus(html.lang === 'en'
-          ? 'Request sent! We\'ll be in touch soon, and you\'ll get a confirmation email.'
-          : 'Aanvraag verstuurd! We nemen snel contact op, en je krijgt een bevestigingsmail.', 'success');
+          ? 'Request sent: ' + sentLine + '. You will get an email as soon as we confirm.'
+          : 'Aanvraag verstuurd: ' + sentLine + '. Je krijgt een mail zodra we bevestigen.', 'success');
         submitBtn.disabled = false;
         submitBtn.textContent = html.lang === 'en' ? 'Send request' : 'Aanvraag versturen';
         setTimeout(loadAvailability, 500);
@@ -769,4 +842,29 @@ var GH_CF_ANALYTICS_TOKEN = '';
       burst(r.left + 16, r.top + r.height / 2, { count: 12 });
     }).observe(status, { attributes: true, attributeFilter: ['class'] });
   }
+})();
+
+
+/* v19 — boekformulier: dienst kiezen met tikknoppen in plaats van een uitklaplijst */
+(function () {
+  var sel = document.getElementById('bk-service'), box = document.getElementById('bkSvc');
+  if (!sel || !box) return;
+  var btns = box.querySelectorAll('.bk-svc-btn');
+  function sync() {
+    btns.forEach(function (b) {
+      var on = b.getAttribute('data-value') === sel.value;
+      b.classList.toggle('selected', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (sel.value) { var ff = sel.closest('.form-field'); if (ff) ff.classList.remove('has-error'); }
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      sel.value = b.getAttribute('data-value');
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
+  sel.addEventListener('change', sync);
+  box.classList.add('is-ready');
+  sync();
 })();
