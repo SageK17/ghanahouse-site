@@ -194,3 +194,18 @@ html body .form-status.error { color: var(--ac-ink); }
   html body .gh-wm img { transition: transform 0.35s cubic-bezier(.22,1,.36,1); }
   html body :is(.brand-logo.gh-wm, .gh-foot-big .gh-wm, .at-wm):hover img { transform: scale(1.07); }
 }
+
+/* v16 · leesbaarheid (controle 12 dec): te lichte of onzichtbare tekst hersteld */
+:root { --gold-deep: #7A5F00; }
+html body .review-stars { color: #9B7B0B; }
+html body .booking-form-card #bookingForm > p, html body .booking-form-card #bookingForm > p span { color: rgba(15, 11, 8, 0.74) !important; }
+html body .booking-form-card #bookingForm > p a { color: var(--ac-ink) !important; text-decoration: underline; }
+html body .booking-form-card .form-header h3 em { color: var(--ac-green) !important; }
+html body .service-method-badge, html body .service-method-badge span { color: inherit !important; }
+html body .service-card .service-number { color: inherit !important; opacity: 0.72; }
+html body .story-visual--gold .visual-caption, html body .story-visual--gold .visual-caption span { color: var(--ac-ink) !important; }
+html body .booking-choice-card.featured .bc-list, html body .booking-choice-card.featured .bc-list * { color: var(--ac-ink) !important; }
+html body .site-footer .footer-bottom, html body .site-footer .footer-bottom * { color: rgba(245, 237, 217, 0.66) !important; }
+@media (max-width: 760px) { html body .site-footer .footer-col a { display: inline-block; padding-block: 7px; } }
+/* v17 · Over ons: zolang er geen foto in staat, zijn de vakken op telefoon een lage merkband in plaats van een hoog leeg vlak */
+@media (max-width: 900px) { html body .story-visual:not(:has(.visual-photo)) { aspect-ratio: 16 / 9; min-height: 0; height: auto; } }

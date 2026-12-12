@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0F0B08" />
   <title data-nl="Shop — Ghana House" data-en="Shop — Ghana House">Shop — Ghana House</title>
+  <!-- Shop staat nog dicht: noindex. Weghalen (en /shop terug in sitemap.xml) zodra de shop opent. -->
+  <meta name="robots" content="noindex" />
   <meta name="description" data-nl="De Ghana House shop: premium bundles, frontals, verzorging en accessoires. Ophalen in de salon of versturen in NL en BE." data-en="The Ghana House shop: premium bundles, frontals, hair care and accessories. Pick up in the salon or shipped in NL and BE." content="De Ghana House shop: premium bundles, frontals, verzorging en accessoires. Ophalen in de salon of versturen." />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="canonical" href="https://ghanahouse.nl/shop" />
@@ -18,7 +20,7 @@
   <link rel="preload" href="fonts/anton-regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/intertight-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css?v=30" />
-  <link rel="stylesheet" href="ac.css?v=15" />
+  <link rel="stylesheet" href="ac.css?v=17" />
 </head>
 <body>
   <a class="skip-link" href="#main"><span data-lang="nl">Naar inhoud</span><span data-lang="en">Skip to content</span></a>
@@ -134,16 +136,16 @@
           <div class="checkout-step-label"><span data-lang="nl">Jouw gegevens</span><span data-lang="en">Your details</span></div>
           <div class="form-field">
             <label data-lang="nl">Naam *</label><label data-lang="en">Name *</label>
-            <input type="text" name="name" autocomplete="name" required />
+            <input aria-label="Naam" type="text" name="name" autocomplete="name" required />
           </div>
           <div class="form-row">
             <div class="form-field">
               <label>E-mail *</label>
-              <input type="email" name="email" autocomplete="email" required />
+              <input aria-label="E-mailadres" type="email" name="email" autocomplete="email" required />
             </div>
             <div class="form-field">
               <label data-lang="nl">Telefoon</label><label data-lang="en">Phone</label>
-              <input type="tel" name="phone" autocomplete="tel" placeholder="+31 6 ..." />
+              <input aria-label="Telefoonnummer" type="tel" name="phone" autocomplete="tel" placeholder="+31 6 ..." />
             </div>
           </div>
 
@@ -166,21 +168,21 @@
           <div id="shipFields">
             <div class="form-field">
               <label data-lang="nl">Straat + huisnummer *</label><label data-lang="en">Street + number *</label>
-              <input type="text" name="street" autocomplete="street-address" />
+              <input aria-label="Straat en huisnummer" type="text" name="street" autocomplete="street-address" />
             </div>
             <div class="form-row">
               <div class="form-field">
                 <label data-lang="nl">Postcode *</label><label data-lang="en">Postcode *</label>
-                <input type="text" name="postal" autocomplete="postal-code" />
+                <input aria-label="Postcode" type="text" name="postal" autocomplete="postal-code" />
               </div>
               <div class="form-field">
                 <label data-lang="nl">Plaats *</label><label data-lang="en">City *</label>
-                <input type="text" name="city" autocomplete="address-level2" />
+                <input aria-label="Plaats" type="text" name="city" autocomplete="address-level2" />
               </div>
             </div>
             <div class="form-field">
               <label data-lang="nl">Land</label><label data-lang="en">Country</label>
-              <select name="country">
+              <select name="country" aria-label="Land">
                 <option value="Nederland">Nederland</option>
                 <option value="België">België</option>
               </select>

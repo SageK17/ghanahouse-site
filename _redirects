@@ -7,3 +7,6 @@
 /shop            /shop.html            200
 /shop-bedankt    /shop-bedankt.html    200
 /privacy         /privacy.html         200
+
+# Interne map niet tonen
+/.github/*    /404.html    404!

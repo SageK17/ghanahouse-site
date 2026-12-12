@@ -1,0 +1,35 @@
+# Controle of de site en het boeken nog werken.
+# Draait elk halfuur. Faalt de controle, dan stuurt GitHub een mail naar de eigenaar van deze repo
+# (GitHub → Settings → Notifications → Actions: "Send notifications for failed workflows only").
+# Let op: GitHub zet geplande controles uit als er 60 dagen niets in de repo verandert; dan in het
+# tabblad Actions op "Enable workflow" klikken.
+name: Werkt boeken nog
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Site bereikbaar
+        run: |
+          curl -fsS --retry 3 --retry-delay 10 --max-time 30 https://ghanahouse.nl/ | grep -q 'Ghana House' \
+            || { echo "::error::ghanahouse.nl laadt niet"; exit 1; }
+      - name: Boekingsserver gezond
+        run: |
+          for i in 1 2 3 4; do
+            body=$(curl -sS --max-time 70 https://admin.ghanahouse.nl/api/health || true)
+            echo "poging $i: ${body:0:120}"
+            if echo "$body" | grep -q '"ok":true'; then exit 0; fi
+            sleep 20
+          done
+          echo "::error::De boekingsserver (admin.ghanahouse.nl) reageert niet of meldt een fout. Kijk in Render of de dienst gepauzeerd is."
+          exit 1
+      - name: Vrije tijden op te halen
+        run: |
+          start=$(date -u -d '+2 days' +%F)
+          curl -fsS --max-time 60 "https://admin.ghanahouse.nl/api/availability?start=$start&days=7" | grep -q '"days"' \
+            || { echo "::error::Beschikbaarheid kan niet worden opgehaald; klanten zien geen tijden"; exit 1; }
