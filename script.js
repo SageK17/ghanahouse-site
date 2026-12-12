@@ -695,3 +695,78 @@ var GH_CF_ANALYTICS_TOKEN = '';
   var lt = document.getElementById('langToggle'); if (lt) lt.addEventListener('click', function () { setTimeout(update, 0); });
   update();
 })();
+
+/* -- HOME: scroll-verhaal (rond venster reist over de muurschildering) -- */
+(function () {
+  var ss = document.querySelector('[data-ss]');
+  if (!ss) return;
+  var steps = ss.querySelectorAll('.ss-step'), count = ss.querySelector('.ss-count b');
+  function setTone(i) {
+    if (ss.getAttribute('data-tone') === String(i) && steps[i].classList.contains('on')) return;
+    ss.setAttribute('data-tone', i);
+    for (var k = 0; k < steps.length; k++) steps[k].classList.toggle('on', k === i);
+    if (count) count.textContent = '0' + (i + 1);
+  }
+  setTone(0);
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var r = ss.getBoundingClientRect(), vh = window.innerHeight;
+    var p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
+    ss.style.setProperty('--p', p.toFixed(4));
+    var mid = vh * 0.5, best = 0, bestD = Infinity;
+    for (var k = 0; k < steps.length; k++) {
+      var b = steps[k].getBoundingClientRect(), d = Math.abs((b.top + b.bottom) / 2 - mid);
+      if (d < bestD) { bestD = d; best = k; }
+    }
+    setTone(best);
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+  window.__ghss = { update: update };
+})();
+
+/* v18 — beweging: vonkjes bij een klik op een knop (logo-stempel verwijderd: Sage vond het te veel).
+   Alleen het embleem beweegt, nooit de letters. Uit bij "minder beweging". */
+(function () {
+  'use strict';
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var COLORS = ['#F5C518', '#006837', '#0F0B08', '#F5EDD9'];
+  function burst(x, y, opts) {
+    opts = opts || {};
+    var n = opts.count || 8, wrap = document.createElement('span');
+    wrap.className = 'fx-burst';
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('i');
+      s.style.setProperty('--a', (360 / n * i + 12) + 'deg');
+      s.style.setProperty('--c', COLORS[i % COLORS.length]);
+      s.style.animationDelay = (i % 2) * 0.03 + 's';
+      wrap.appendChild(s);
+    }
+    document.body.appendChild(wrap);
+    setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 900);
+  }
+  function centerOf(el) { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: Math.max(r.width, r.height) / 2 }; }
+
+  /* 1. Vonkjes vanaf de plek waar je drukt */
+  document.addEventListener('pointerdown', function (e) {
+    if (e.button) return;
+    var t = e.target.closest && e.target.closest('.btn, .ab-tabs a, .bk-time-btn');
+    if (!t || t.disabled) return;
+    burst(e.clientX, e.clientY);
+  }, { passive: true });
+
+  /* 3. Geslaagde aanvraag: vonkjes bij de bevestiging */
+  var status = document.querySelector('#bookingForm .form-status');
+  if (status && 'MutationObserver' in window) {
+    new MutationObserver(function () {
+      if (!status.classList.contains('success') || status.getAttribute('data-fx')) return;
+      status.setAttribute('data-fx', '1');
+      var r = status.getBoundingClientRect();
+      burst(r.left + 16, r.top + r.height / 2, { count: 12 });
+    }).observe(status, { attributes: true, attributeFilter: ['class'] });
+  }
+})();

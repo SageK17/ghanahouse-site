@@ -1,0 +1,196 @@
+/* ac.css — stijl A+C voor de hele site (12 dec 2026).
+   A (retro print uit Sage's prompt-kit): kleurvlakken groen/geel/zwart op crème, alle koppen in
+   smalle vette kapitalen (Anton), cirkel die uit het vlak breekt, draaiende tekstschijf, ticket-band.
+   C (licht motion): ronde kaarten en pilknoppen, één accentwoord per kop, foto vóór de cirkel.
+   Tokens: alleen deze kleuren. Rood komt nergens in tekst voor. */
+@font-face { font-family: "Anton"; src: url(fonts/anton-regular.woff2) format("woff2"), url(fonts/anton-regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+:root { --ac-green: #006837; --ac-yellow: #F5C518; --ac-ink: #0F0B08; --ac-cream: #F5EDD9; --ac-paper: #FBF6EA; --ac-d: "Anton", "Inter Tight", Impact, sans-serif; --ac-b: "Inter Tight", system-ui, sans-serif; --ac-r: 28px; --ac-pad: clamp(12px, 2vw, 28px); }
+html body { font-family: var(--ac-b); background: var(--ac-cream); color: var(--ac-ink); }
+
+/* ---------- letter ---------- */
+html body :is(h1, h2, h3, .section-title, .form-header h3, .shop-coming h2) { font-family: var(--ac-d) !important; font-weight: 400 !important; font-style: normal !important; text-transform: uppercase; letter-spacing: 0.004em !important; line-height: 0.98 !important; hyphens: none; }
+html body .section-title { font-size: clamp(42px, 6vw, 96px) !important; margin-bottom: 0; }
+html body h1.section-title { font-size: clamp(50px, 7.4vw, 120px) !important; }
+html body main h3 { font-size: clamp(24px, 2.3vw, 34px); }
+html body :is(h1, h2, h3) em, html body .section-title em { font-family: inherit !important; font-style: normal !important; font-weight: 400 !important; background: none !important; padding: 0 !important; margin: 0 !important; text-shadow: none !important; animation: none !important; color: var(--ac-green) !important; }
+html body :is(.section-dark, .section-noir, .site-footer) :is(h1, h2, h3) em { color: var(--ac-yellow) !important; }
+html body .section-intro, html body main p { font-family: var(--ac-b); }
+html body .section-intro { font-size: clamp(15.5px, 1.25vw, 18px); line-height: 1.5; max-width: 60ch; }
+html body .eyebrow { font-family: var(--ac-b); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 12px; color: inherit; }
+html body .eyebrow::before { content: "" !important; width: 40px !important; height: 2px !important; min-width: 0; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: var(--ac-yellow) !important; box-shadow: none !important; transform: none !important; }
+html body .section-cream .eyebrow::before { background: var(--ac-green) !important; }
+
+/* ---------- kopbalk ---------- */
+html body .site-header { background: var(--ac-cream); border: 0; box-shadow: none; }
+html body .site-header .utility-bar { background: var(--ac-ink); color: var(--ac-cream); }
+.gh-wm { display: inline-flex; align-items: center; font-family: var(--ac-d); font-size: 30px; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ac-ink); text-decoration: none; white-space: nowrap; }
+.gh-wm img { width: 0.98em; height: 0.98em; margin: 0 0.035em; object-fit: contain; display: block; }
+.gh-wm-foot { font-size: clamp(44px, 5vw, 64px); color: var(--ac-cream); }
+html body .main-nav a { font-family: var(--ac-b); font-size: 13.5px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ac-ink); }
+html body .main-nav a::after { background: var(--ac-yellow); height: 3px; border-radius: 3px; }
+html body .header-cta.btn, html body .header-cta.btn-gold { background: var(--ac-ink) !important; color: var(--ac-yellow) !important; border-color: var(--ac-ink) !important; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; padding: 12px 20px; }
+html body .lang-toggle { border-radius: 999px; border: 1.5px solid var(--ac-ink); background: transparent; color: var(--ac-ink); font-family: var(--ac-b); }
+html body .mobile-menu { background: var(--ac-green); color: var(--ac-cream); }
+html body .mobile-menu .m-link { font-family: var(--ac-d); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; color: var(--ac-cream); }
+
+/* ---------- knoppen: pillen ---------- */
+html body .btn { font-family: var(--ac-b) !important; font-weight: 700; font-size: 14px; letter-spacing: 0; text-transform: none; border-radius: 999px !important; box-shadow: none !important; padding: 15px 26px; border: 2px solid transparent; transition: transform 0.25s cubic-bezier(.22,1,.36,1), background 0.25s, color 0.25s; }
+html body .btn:hover { transform: translateY(-3px); box-shadow: none !important; }
+html body .btn-gold { background: var(--ac-yellow); color: var(--ac-ink); border-color: var(--ac-yellow); }
+html body .btn-dark, html body .btn-wa { background: var(--ac-ink); color: var(--ac-cream); border-color: var(--ac-ink); }
+html body :is(.section-dark, .section-noir) .btn-wa { background: var(--ac-cream); color: var(--ac-ink); border-color: var(--ac-cream); }
+html body .btn-outline { background: transparent; color: var(--ac-cream); border-color: var(--ac-cream); }
+html body .btn-outline-dark { background: transparent; color: var(--ac-ink); border-color: var(--ac-ink); }
+html body .link-arrow { font-family: var(--ac-b); font-weight: 700; }
+
+/* ---------- vlakken ---------- */
+html body .section-cream { background: var(--ac-cream); color: var(--ac-ink); }
+html body .section-dark, html body .section-noir { background: var(--ac-ink); color: var(--ac-cream); border-radius: 0 !important; }
+html body main > section { border-radius: 0; }
+
+/* paginakop op de vervolgpagina's: groen vlak, gele cirkel breekt uit de rand, draaiende schijf */
+html body main[style*="padding-top"] > section:first-child { position: relative; z-index: 2; overflow: visible; background: var(--ac-green) !important; color: var(--ac-cream) !important; border: 0 !important; border-radius: 36px !important; margin: 0 var(--ac-pad); padding: clamp(44px, 5.4vw, 80px) clamp(22px, 4.4vw, 62px) !important; min-height: clamp(280px, 30vw, 420px) !important; display: flex; align-items: center; }
+html body main[style*="padding-top"] > section:first-child > :is(.container, .container-narrow) { text-align: left !important; margin: 0 !important; padding: 0 !important; max-width: min(66%, 900px) !important; width: 100%; }
+html body main[style*="padding-top"] > section:first-child .section-title { margin-top: 18px !important; color: var(--ac-cream) !important; }
+html body main[style*="padding-top"] > section:first-child .section-title em { color: var(--ac-yellow) !important; }
+html body main[style*="padding-top"] > section:first-child :is(.section-intro, p) { margin: 20px 0 0 !important; color: rgba(245, 237, 217, 0.92) !important; }
+html body main[style*="padding-top"] > section:first-child .eyebrow { color: var(--ac-cream) !important; }
+html body main[style*="padding-top"] > section:first-child .eyebrow::before { background: var(--ac-yellow) !important; }
+html body main[style*="padding-top"] > section:first-child::before { content: ""; position: absolute; right: clamp(-10px, 4vw, 70px); bottom: clamp(-90px, -6vw, -40px); width: clamp(170px, 27vw, 380px); aspect-ratio: 1; border-radius: 50%; background: var(--ac-yellow); }
+@keyframes ac-spin { to { transform: rotate(360deg); } }
+html body main[style*="padding-top"] > section:first-child + section { padding-top: clamp(90px, 9vw, 140px); }
+
+/* afsluitende oproep: geel ticket */
+html body main > .section-noir[style*="text-align"] { position: relative; background: var(--ac-yellow) !important; color: var(--ac-ink) !important; margin: 0 var(--ac-pad) clamp(40px, 5vw, 72px); border-radius: 36px !important; padding: clamp(48px, 6vw, 88px) clamp(22px, 5vw, 70px); }
+html body main > .section-noir[style*="text-align"]::before, html body main > .section-noir[style*="text-align"]::after { content: ""; position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; background: var(--ac-cream); }
+html body main > .section-noir[style*="text-align"]::before { left: -22px; } html body main > .section-noir[style*="text-align"]::after { right: -22px; }
+html body main > .section-noir[style*="text-align"] :is(h2, .section-title, p, .section-intro) { color: var(--ac-ink) !important; }
+html body main > .section-noir[style*="text-align"] :is(h2, .section-title) em { color: var(--ac-green) !important; }
+html body main > .section-noir[style*="text-align"] .btn { background: var(--ac-ink) !important; color: var(--ac-cream) !important; border-color: var(--ac-ink) !important; }
+html body main > .section-noir[style*="text-align"] .btn-outline { background: transparent !important; color: var(--ac-ink) !important; }
+
+/* ---------- kaarten: rond ---------- */
+html body main :is(.service-card, .feature-item, .review-card, .booking-choice-card, .booking-form-card, .contact-info-card, .route-card, .social-platform-card, .social-embed-wrap, .faq-item, .story-visual, .shop-coming, .bedankt, .legal-note, .bk-calendar, .g-tile) { border-radius: var(--ac-r) !important; box-shadow: none !important; }
+html body .section-cream :is(.service-card, .feature-item, .review-card, .booking-choice-card, .booking-form-card, .contact-info-card, .route-card, .social-platform-card, .faq-item) { background: var(--ac-paper); border: 0; color: var(--ac-ink); }
+html body :is(.section-dark, .section-noir) :is(.service-card, .feature-item, .review-card, .contact-info-card, .social-platform-card, .faq-item) { background: rgba(245, 237, 217, 0.07); border: 1px solid rgba(245, 237, 217, 0.16); color: var(--ac-cream); }
+html body main :is(.service-card, .feature-item, .review-card, .booking-choice-card, .route-card, .social-platform-card) { transition: transform 0.35s cubic-bezier(.22,1,.36,1); }
+html body main :is(.service-card, .feature-item, .review-card, .booking-choice-card, .route-card, .social-platform-card):hover { transform: translateY(-5px); }
+html body .section-cream :is(.service-card.featured, .booking-choice-card.featured, .route-card.primary) { background: var(--ac-yellow); }
+html body :is(.section-dark, .section-noir) .service-card.featured { background: var(--ac-yellow); color: var(--ac-ink); border-color: var(--ac-yellow); }
+html body :is(.section-dark, .section-noir) .service-card.featured :is(h3, p, span, a) { color: var(--ac-ink); }
+html body main :is(input, select, textarea) { font-family: var(--ac-b); border-radius: 16px; }
+
+/* ---------- voet ---------- */
+html body .site-footer { background: var(--ac-ink); color: var(--ac-cream); font-family: var(--ac-b); }
+html body .site-footer h4 { font-family: var(--ac-b); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ac-yellow); }
+
+@media (max-width: 760px) {
+  html body main[style*="padding-top"] > section:first-child { border-radius: 26px !important; padding-bottom: 120px !important; align-items: flex-start; }
+  html body main[style*="padding-top"] > section:first-child > :is(.container, .container-narrow) { max-width: 100% !important; }
+  html body main > .section-noir[style*="text-align"] { border-radius: 26px !important; }
+  .gh-wm { font-size: 25px; }
+}
+@media (prefers-reduced-motion: reduce) { html body main[style*="padding-top"] > section:first-child::after { animation: none; } }
+
+/* --- v2: geen schreefletter meer (twee lettertypes: Anton + Inter Tight), woordmerk, ticket-inkeping, badges --- */
+:root { --font-display: "Inter Tight", system-ui, sans-serif; }
+html body .brand-logo.gh-wm { gap: 0; font-family: var(--ac-d); font-weight: 400; font-size: 30px; letter-spacing: 0.02em; color: var(--ac-ink); }
+html body .gh-wm img { height: 1.04em; width: auto; margin: 0 0.04em; opacity: 1; }
+html body main > .section-noir[style*="text-align"]::before, html body main > .section-noir[style*="text-align"]::after { display: block; inset: auto; top: 50%; opacity: 1; background-image: none; }
+html body main > .section-noir[style*="text-align"]::before { left: -22px; } html body main > .section-noir[style*="text-align"]::after { right: -22px; }
+html body main :is(.service-method-badge, .booking-choice-badge, .svc-route, .route-tag) { border-radius: 999px; }
+html body .service-price { font-family: var(--ac-d); font-weight: 400; font-style: normal; font-size: 22px; text-transform: uppercase; letter-spacing: 0.02em; color: var(--ac-green); }
+html body :is(.section-dark, .section-noir) .service-price { color: var(--ac-yellow); } html body .service-card.featured .service-price { color: var(--ac-ink); }
+html body .service-number { font-family: var(--ac-b); font-style: normal; font-weight: 700; font-size: 12px; letter-spacing: 0.12em; color: inherit; opacity: 0.65; }
+html body main > section { border-top: 0 !important; border-bottom: 0 !important; }
+html body main > .section-noir[style*="text-align"]::before, html body main > .section-noir[style*="text-align"]::after { filter: none; z-index: 2; width: 44px; height: 44px; }
+html body main[style*="padding-top"] > section:first-child :is(h1, p, span, div) { text-align: left !important; }
+html body main[style*="padding-top"] > section:first-child .section-intro { margin-left: 0 !important; margin-right: 0 !important; }
+html body main :is(.service-method-badge, .booking-choice-badge, .svc-route) { border-radius: 999px !important; padding-left: 12px; padding-right: 12px; }
+
+/* --- v5: losse onderdelen per pagina --- */
+html body h1.section-title { font-size: clamp(46px, 6.4vw, 104px) !important; }
+html body main[style*="padding-top"] > section:first-child::before { left: auto; top: auto; filter: none; z-index: 0; display: block; background-image: none; }
+html body main[style*="padding-top"] > section:first-child > * { position: relative; z-index: 1; }
+html body main[style*="padding-top"] > section:first-child::after { z-index: 0; }
+html body .story-visual { background: var(--ac-ink); border: 0; display: grid; place-items: center; }
+html body .story-visual--gold { background: var(--ac-yellow); }
+html body .story-visual .gh-wm { font-size: clamp(40px, 4.6vw, 68px); width: auto; height: auto; }
+html body .story-visual .gh-wm img { height: 1.04em; width: auto; }
+html body .story-content > p:first-of-type::first-letter { font-family: var(--ac-d); font-weight: 400; border-radius: 12px; }
+html body .story-quote { font-family: var(--ac-b); font-style: normal; font-weight: 700; border-left: 4px solid var(--ac-yellow); }
+html body .ac-call { background: var(--ac-green); color: var(--ac-cream); border-radius: 36px; padding: clamp(40px, 5vw, 72px) clamp(22px, 4vw, 56px); text-align: center; max-width: 900px; margin: 0 auto; }
+html body .ac-call .section-title { color: var(--ac-cream); } html body .ac-call .section-title em { color: var(--ac-yellow) !important; } html body .ac-call p { color: rgba(245, 237, 217, 0.9) !important; }
+html body .ac-call .eyebrow { color: var(--ac-cream); } html body .ac-call .eyebrow::before { background: var(--ac-yellow) !important; }
+html body .ac-call .ac-tag { display: inline-block; margin: 6px 0 0; background: var(--ac-yellow); color: var(--ac-ink) !important; border-radius: 999px; padding: 12px 24px; font-family: var(--ac-d); font-size: clamp(20px, 2.2vw, 30px); letter-spacing: 0.03em; }
+html body main iframe { border-radius: var(--ac-r); }
+html body .social-fallback-tile { border-radius: var(--ac-r) !important; }
+html body .hours-table, html body .contact-info-value { font-family: var(--ac-b); }
+html body .faq-question { font-family: var(--ac-b); font-weight: 600; }
+html body .legal h2, html body .legal h3 { font-size: clamp(24px, 2.4vw, 34px) !important; }
+html body .legal-note { border-left: 0; background: var(--ac-yellow); }
+html body .bedankt-badge { background: var(--ac-yellow); color: var(--ac-ink); border-radius: 50%; }
+html body main { overflow-x: clip; }
+
+/* v7 · huisnummer-blok (Over ons, tot de foto er is) */
+html body .story-visual .ac-num { display: grid; justify-items: center; gap: 6px; color: var(--ac-ink); text-align: center; }
+html body .story-visual .ac-num b { font-family: var(--ac-d); font-weight: 400; font-size: clamp(120px, 17vw, 230px); line-height: 0.82; }
+html body .story-visual .ac-num span { font-family: var(--ac-b); font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+
+/* v8 · woordmerk boven formulier/barberblok i.p.v. oud logo; dienst-chips als pillen */
+html body .gh-wm-mark { display: flex; width: max-content; font-size: 34px; margin: 0 0 18px; }
+html body .bc-list li { border-radius: 999px; }
+
+/* v9 · merkband: Ghana House herhaald, stilstaand (geen beweging) */
+.gh-band { background: var(--ac-ink); color: var(--ac-cream); border-top: 3px solid var(--ac-yellow); border-bottom: 3px solid var(--ac-yellow); overflow: hidden; padding: clamp(12px, 1.5vw, 20px) 0; }
+.gh-band-row { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 1.8vw, 28px); white-space: nowrap; font-family: var(--ac-d); font-size: clamp(22px, 2.7vw, 40px); line-height: 1; letter-spacing: 0.03em; text-transform: uppercase; }
+.gh-band-row b { font-weight: 400; color: var(--ac-yellow); }
+.gh-band-row img { height: 0.95em; width: auto; flex: none; display: block; }
+
+/* v10 · lege gele cirkel uit de paginakop (Sage: staat raar zonder schijf). Kop is nu een rustig groen vlak. */
+html body main[style*="padding-top"] > section:first-child::before, html body main[style*="padding-top"] > section:first-child::after { content: none !important; display: none !important; }
+html body main[style*="padding-top"] > section:first-child { min-height: clamp(210px, 21vw, 310px) !important; }
+html body main[style*="padding-top"] > section:first-child > :is(.container, .container-narrow) { max-width: min(100%, 1180px) !important; }
+html body main[style*="padding-top"] > section:first-child + section { padding-top: clamp(56px, 6vw, 96px); }
+@media (max-width: 760px) { html body main[style*="padding-top"] > section:first-child { padding-bottom: clamp(36px, 9vw, 56px) !important; } }
+
+/* v12 · woordmerk prominenter: groter in de kop, echt logo in de merkband, reuzenlogo in de footer */
+html body .brand-logo.gh-wm { font-size: 38px; }
+@media (max-width: 900px) { html body .brand-logo.gh-wm { font-size: 28px; } }
+.gh-band-row { gap: clamp(16px, 2vw, 30px); font-size: clamp(24px, 2.9vw, 42px); }
+.gh-band-row .gh-wm { font-size: 1em; color: var(--ac-cream); flex: none; }
+.gh-band-row .gh-wm img { height: 1.04em; width: auto; margin: 0 0.04em; }
+.gh-band-row .gh-band-w { color: var(--ac-yellow); }
+.gh-band-row i { flex: none; width: 0.26em; height: 0.26em; border-radius: 50%; background: var(--ac-yellow); }
+html body .site-footer .gh-foot-big { display: flex; justify-content: center; padding: clamp(8px, 2vw, 28px) 0 clamp(26px, 3.4vw, 54px); margin: 0 0 clamp(26px, 3.4vw, 54px); border-bottom: 2px solid rgba(245, 237, 217, 0.16); overflow: hidden; }
+html body .site-footer .gh-foot-big .gh-wm { font-size: clamp(54px, 17.2vw, 252px); color: var(--ac-cream); letter-spacing: 0.01em; }
+html body .site-footer .gh-foot-big .gh-wm img { height: 1.04em; width: auto; margin: 0 0.03em; }
+/* v13 · reuzenlogo schaalt met de breedte van de footer, altijd heel in beeld */
+html body .site-footer .gh-foot-big { container-type: inline-size; overflow: visible; }
+html body .site-footer .gh-foot-big .gh-wm { font-size: 16.5cqw; }
+
+/* v14 · beweging: knoppen drukken in als een stempel, vonkjes bij een klik, logo-embleem veert en stempelt.
+   Alleen het embleem beweegt, nooit de letters. Alles uit bij "minder beweging". */
+html body .form-status.error { color: var(--ac-ink); }
+.fx-burst { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 9999; }
+.fx-burst i { position: absolute; left: -2.5px; top: -8px; width: 5px; height: 16px; border-radius: 3px; background: var(--c, #F5C518); opacity: 0; transform: rotate(var(--a, 0deg)) translateY(-12px) scaleY(0.3); transform-origin: 50% 100%; animation: fx-spark 0.55s cubic-bezier(.22,1,.36,1) forwards; }
+@keyframes fx-spark { 0% { opacity: 1; transform: rotate(var(--a)) translateY(-10px) scaleY(0.3); } 55% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-44px) scaleY(1); } }
+@keyframes fx-pop { 0% { transform: scale(0.86); } 55% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  /* knoppen */
+  html body .btn { transition: transform 0.24s cubic-bezier(.34,1.56,.64,1), box-shadow 0.24s cubic-bezier(.34,1.56,.64,1), background 0.25s, color 0.25s; }
+  html body .btn:hover { transform: translateY(-4px); box-shadow: 0 6px 0 var(--ac-ink) !important; }
+  html body :is(.btn-dark, .btn-wa, .header-cta.btn):hover { box-shadow: 0 6px 0 var(--ac-yellow) !important; }
+  html body :is(.section-dark, .section-noir, .site-footer) .btn:hover { box-shadow: 0 6px 0 var(--ac-yellow) !important; }
+  html body .btn:active { transform: translateY(2px) scale(0.97); box-shadow: 0 0 0 var(--ac-ink) !important; transition-duration: 0.07s; }
+  html body .btn svg { transition: transform 0.3s cubic-bezier(.34,1.56,.64,1); }
+  html body .btn:hover svg { transform: rotate(-10deg) scale(1.12); }
+  /* keuzeknoppen: dag, tijd, dienst-labels, taal */
+  html body :is(.bk-cal-day.open, .bk-time-btn, .ab-tabs a, .lang-toggle) { transition: transform 0.2s cubic-bezier(.34,1.56,.64,1), background 0.2s, color 0.2s, border-color 0.2s; }
+  html body :is(.bk-cal-day.open, .bk-time-btn, .ab-tabs a, .lang-toggle):active { transform: scale(0.9); transition-duration: 0.06s; }
+  html body :is(.bk-cal-day.selected, .bk-time-btn.selected) { animation: fx-pop 0.34s cubic-bezier(.34,1.56,.64,1); }
+  html body .form-status.success { transform-origin: 0 50%; animation: fx-pop 0.5s cubic-bezier(.34,1.56,.64,1); }
+  /* logo (v15, rustig): het embleem wordt alleen iets groter bij aanwijzen; geen stempel, geen vonkjes */
+  html body .gh-wm img { transition: transform 0.35s cubic-bezier(.22,1,.36,1); }
+  html body :is(.brand-logo.gh-wm, .gh-foot-big .gh-wm, .at-wm):hover img { transform: scale(1.07); }
+}

@@ -7,17 +7,15 @@
   <meta name="robots" content="noindex" />
   <title data-nl="Bedankt voor je bestelling — Ghana House" data-en="Thank you for your order — Ghana House">Bedankt — Ghana House</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
-  <link rel="preload" href="fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/anton-regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/intertight-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=30" />
+  <link rel="stylesheet" href="ac.css?v=15" />
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a href="/" class="brand-logo">
-        <img src="logo.png" alt="Ghana House" />
-        <div class="brand-logo-text"><span>Ghana House</span><small>Extensions × Barber</small></div>
-      </a>
+      <a href="/" class="brand-logo gh-wm" aria-label="Ghana House"><span aria-hidden="true">Ghana H</span><img src="emblem.svg" alt="" width="34" height="34" /><span aria-hidden="true">use</span></a>
       <nav class="main-nav">
         <a href="/services"><span data-lang="nl">Diensten</span><span data-lang="en">Services</span></a>
         <a href="/booking"><span data-lang="nl">Boeken</span><span data-lang="en">Book</span></a>
@@ -26,7 +24,7 @@
         <a href="/faq">FAQ</a>
       </nav>
       <div class="header-actions">
-        <a href="#" data-wa="booking" target="_blank" rel="noopener" class="btn btn-gold header-cta"><span data-lang="nl">Afspraak maken</span><span data-lang="en">Book now</span></a>
+        <a href="#" data-wa="booking" target="_blank" rel="noopener" class="btn btn-gold header-cta"><span data-lang="nl">Book now</span><span data-lang="en">Book now</span></a>
         <button class="lang-toggle" type="button" id="langToggle" aria-label="Switch language"><span class="lang-nl">NL</span><span style="opacity:.4">/</span><span class="lang-en">EN</span></button>
       </div>
     </div>
@@ -49,7 +47,7 @@
     </section>
   </main>
 
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=18"></script>
   <script>
   (function () {
     var API_BASE = window.GHANAHOUSE_API || 'https://admin.ghanahouse.nl';
